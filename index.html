@@ -3,54 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How M.I.A. And Diplo Made “Paper Planes”</title>
-<meta property="og:title" content="How M.I.A. And Diplo Made “Paper Planes”">
-<meta property="og:image" content="img/slide-1.png">
+<title>Carousels</title>
+<meta property="og:title" content="Carousels">
+<meta property="og:image" content="img/aaliyah/slide-1.png">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root{--hl:#F0FF00}
+  :root{color-scheme:dark}
   *{box-sizing:border-box}
-  body{margin:0;background:#0e0e0e;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  main{max-width:1100px;margin:0 auto;padding:40px 20px 64px}
-  h1{font-size:clamp(24px,4vw,38px);line-height:1.15;margin:0 0 8px}
-  h1 mark{background:var(--hl);color:#000;padding:0 .15em}
-  p.sub{margin:0 0 28px;color:#9a9a9a}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-  .grid a{display:block;border-radius:6px;overflow:hidden;background:#1a1a1a}
-  .grid img{display:block;width:100%;height:auto}
-  h2{font-size:20px;margin:44px 0 14px}
-  video{display:block;width:100%;max-width:360px;border-radius:6px;background:#000}
-  h1.next{margin-top:72px;font-size:clamp(20px,3.2vw,30px)}
-  footer{margin-top:40px;color:#7a7a7a;font-size:14px}
+  body{margin:0;background:#0b0b0b;color:#f2f2f2}
+  main{max-width:1240px;margin:0 auto;padding:28px 20px 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+  .card{background:#161616;border:1px solid #262626;border-radius:10px;overflow:hidden}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;background:#0b0b0b}
+  .tile{display:block;position:relative;width:100%;aspect-ratio:4/5;padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden}
+  .tile img{display:block;width:100%;height:100%;object-fit:cover}
+  .tile i{position:absolute;inset:0;margin:auto;width:34%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;background:#0007}
+  .tile i:after{content:"";position:absolute;left:40%;top:30%;border:solid transparent;border-width:.42em 0 .42em .68em;border-left-color:#fff;font-size:clamp(10px,2.2vw,20px)}
+  .tile:focus-visible{outline:2px solid #F0FF00;outline-offset:-2px}
+  .card h2{font:700 clamp(20px,2vw,24px)/1.25 'Libre Caslon Text',Georgia,serif;margin:0;padding:18px 18px 22px;text-wrap:balance}
+  #big{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9}
+  #big.open{display:flex}
+  #big img,#big video{display:block;max-width:100vw;max-height:100vh;max-height:100dvh}
+  #big button{position:absolute;border:0;background:#0009;color:#fff;font:700 28px/1 system-ui,sans-serif;cursor:pointer;border-radius:6px}
+  #prev,#next{top:50%;transform:translateY(-50%);width:44px;height:64px} #prev{left:8px} #next{right:8px}
+  #close{top:10px;right:10px;width:44px;height:44px;font-size:22px}
 </style>
 </head>
 <body>
 <main>
-  <h1>How M.I.A. And Diplo Made <mark>“Paper Planes”</mark></h1>
-  <p class="sub">Instagram carousel: 7 slides and a video. Tap a slide for full size.</p>
-  <div class="grid">
-    <a href="img/slide-1.png"><img src="img/slide-1.png" alt="Slide 1" loading="lazy"></a>
-    <a href="img/slide-2.png"><img src="img/slide-2.png" alt="Slide 2" loading="lazy"></a>
-    <a href="img/slide-3.png"><img src="img/slide-3.png" alt="Slide 3" loading="lazy"></a>
-    <a href="img/slide-4.png"><img src="img/slide-4.png" alt="Slide 4" loading="lazy"></a>
-    <a href="img/slide-5.png"><img src="img/slide-5.png" alt="Slide 5" loading="lazy"></a>
-    <a href="img/slide-6.png"><img src="img/slide-6.png" alt="Slide 6" loading="lazy"></a>
-    <a href="img/slide-7.png"><img src="img/slide-7.png" alt="Slide 7" loading="lazy"></a>
-  </div>
-  <h2>The video</h2>
-  <video controls playsinline preload="metadata" src="paper-planes-reel.mp4"></video>
-
-  <h1 class="next"><mark>Aaliyah - Are You That Somebody (Tri-Beam Remix)</mark></h1>
-  <p class="sub">Instagram carousel: 5 slides and a video. The video is slide 5, before the last slide. Tap a slide for full size.</p>
-  <div class="grid">
-    <a href="img/aaliyah/slide-1.png"><img src="img/aaliyah/slide-1.png" alt="Aaliyah slide 1" loading="lazy"></a>
-    <a href="img/aaliyah/slide-2.png"><img src="img/aaliyah/slide-2.png" alt="Aaliyah slide 2" loading="lazy"></a>
-    <a href="img/aaliyah/slide-3.png"><img src="img/aaliyah/slide-3.png" alt="Aaliyah slide 3" loading="lazy"></a>
-    <a href="img/aaliyah/slide-4.png"><img src="img/aaliyah/slide-4.png" alt="Aaliyah slide 4" loading="lazy"></a>
-    <a href="img/aaliyah/slide-7.png"><img src="img/aaliyah/slide-7.png" alt="Aaliyah slide 6" loading="lazy"></a>
-  </div>
-  <h2>The video (slide 5)</h2>
-  <video controls playsinline preload="metadata" poster="img/aaliyah/video.jpg" src="aaliyah-are-you-that-somebody.mp4"></video>
-  <footer>Video credit: howsongsweremade.</footer>
+  <article class="card"><div class="tiles">
+    <button class="tile" data-full="img/aaliyah/slide-1.png" aria-label="Aaliyah - Are You That Somebody (Tri-Beam Remix): slide"><img src="thumb/aaliyah-1.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/aaliyah/slide-2.png" aria-label="Aaliyah - Are You That Somebody (Tri-Beam Remix): slide"><img src="thumb/aaliyah-2.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/aaliyah/slide-3.png" aria-label="Aaliyah - Are You That Somebody (Tri-Beam Remix): slide"><img src="thumb/aaliyah-3.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/aaliyah/slide-4.png" aria-label="Aaliyah - Are You That Somebody (Tri-Beam Remix): slide"><img src="thumb/aaliyah-4.jpg" alt="" loading="lazy"></button>
+    <button class="tile vid" data-full="aaliyah-are-you-that-somebody.mp4" aria-label="Aaliyah - Are You That Somebody (Tri-Beam Remix): video"><img src="thumb/aaliyah-video.jpg" alt="" loading="lazy"><i></i></button>
+    <button class="tile" data-full="img/aaliyah/slide-7.png" aria-label="Aaliyah - Are You That Somebody (Tri-Beam Remix): slide"><img src="thumb/aaliyah-7.jpg" alt="" loading="lazy"></button>
+  </div><h2>Aaliyah - Are You That Somebody (Tri-Beam Remix)</h2></article>
+  <article class="card"><div class="tiles">
+    <button class="tile" data-full="img/slide-1.png" aria-label="How M.I.A. And Diplo Made “Paper Planes”: slide"><img src="thumb/paper-planes-1.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/slide-2.png" aria-label="How M.I.A. And Diplo Made “Paper Planes”: slide"><img src="thumb/paper-planes-2.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/slide-3.png" aria-label="How M.I.A. And Diplo Made “Paper Planes”: slide"><img src="thumb/paper-planes-3.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/slide-4.png" aria-label="How M.I.A. And Diplo Made “Paper Planes”: slide"><img src="thumb/paper-planes-4.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/slide-5.png" aria-label="How M.I.A. And Diplo Made “Paper Planes”: slide"><img src="thumb/paper-planes-5.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/slide-6.png" aria-label="How M.I.A. And Diplo Made “Paper Planes”: slide"><img src="thumb/paper-planes-6.jpg" alt="" loading="lazy"></button>
+    <button class="tile" data-full="img/slide-7.png" aria-label="How M.I.A. And Diplo Made “Paper Planes”: slide"><img src="thumb/paper-planes-7.jpg" alt="" loading="lazy"></button>
+    <button class="tile vid" data-full="paper-planes-reel.mp4" aria-label="How M.I.A. And Diplo Made “Paper Planes”: video"><img src="thumb/paper-planes-video.jpg" alt="" loading="lazy"><i></i></button>
+  </div><h2>How M.I.A. And Diplo Made “Paper Planes”</h2></article>
 </main>
+<div id="big"><button id="prev" aria-label="Previous">&#8249;</button><button id="next" aria-label="Next">&#8250;</button><button id="close" aria-label="Close">&#10005;</button></div>
+<script>
+  const big = document.getElementById('big'); let set = [], at = 0;
+  function show(i) {
+    at = (i + set.length) % set.length; const f = set[at].dataset.full; big.querySelectorAll('img,video').forEach(e => e.remove());
+    const m = document.createElement(f.endsWith('.mp4') ? 'video' : 'img'); m.src = f;
+    if (m.tagName === 'VIDEO') { m.controls = true; m.playsInline = true; m.autoplay = true; }
+    big.prepend(m); big.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function close() { big.querySelectorAll('img,video').forEach(e => e.remove()); big.classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.card').forEach(c => { const t = [...c.querySelectorAll('.tile')]; t.forEach((b, i) => { b.onclick = () => { set = t; show(i); }; }); });
+  document.getElementById('prev').onclick = () => show(at - 1); document.getElementById('next').onclick = () => show(at + 1); document.getElementById('close').onclick = close;
+  big.onclick = e => { if (e.target === big) close(); };
+  addEventListener('keydown', e => { if (!big.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  let x0 = null; big.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+  big.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
+</script>
 </body>
 </html>

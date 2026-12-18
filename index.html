@@ -6,7 +6,7 @@
 <title>Carousels</title>
 <meta property="og:title" content="Carousels">
 <meta property="og:image" content="img/aaliyah/slide-1.png">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{color-scheme:dark}
   *{box-sizing:border-box}
@@ -20,6 +20,22 @@
   .tile i:after{content:"";position:absolute;left:40%;top:30%;border:solid transparent;border-width:.42em 0 .42em .68em;border-left-color:#fff;font-size:clamp(10px,2.2vw,20px)}
   .tile:focus-visible{outline:2px solid #F0FF00;outline-offset:-2px}
   .card h2{font:700 clamp(20px,2vw,24px)/1.25 'Libre Caslon Text',Georgia,serif;margin:0;padding:18px 18px 22px;text-wrap:balance}
+  /* list: the whole card is one button. Open: that carousel fills the page with all its slides large; a slide then opens full size */
+  body:not(.open) .card{cursor:pointer;transition:border-color .15s}
+  body:not(.open) .card:hover{border-color:#F0FF00}
+  body:not(.open) .tile{cursor:pointer}
+  #bar{display:none;position:sticky;top:0;z-index:5;padding:10px 20px;background:#0b0b0b;border-bottom:1px solid #262626}
+  #bar button{background:#F0FF00;color:#000;border:0;border-radius:6px;font:700 15px/1 'Quicksand',system-ui,sans-serif;padding:12px 14px;min-height:44px;cursor:pointer}
+  body.open #bar{display:block}
+  body.open main{display:block;max-width:1400px}
+  body.open .card{display:none}
+  body.open .card.on{display:flex;flex-direction:column;background:none;border:0;border-radius:0;overflow:visible}
+  body.open .card.on h2{order:-1;font-size:clamp(24px,3vw,32px);padding:0 0 22px}
+  body.open .tiles{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:0;background:none}
+  body.open .tile{border:1px solid #262626;border-radius:6px}
+  body.open .tile:hover{border-color:#F0FF00}
+  body.open .tile i{width:26%}
+  @media (max-width:600px){body.open .tiles{grid-template-columns:1fr 1fr;gap:10px}}
   #big{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9}
   #big.open{display:flex}
   #big img,#big video{display:block;max-width:100vw;max-height:100vh;max-height:100dvh}
@@ -29,6 +45,7 @@
 </style>
 </head>
 <body>
+<div id="bar"><button id="back">&#10005; Back to list</button></div>
 <main>
   <article class="card"><div class="tiles">
     <button class="tile" data-full="img/slide-1.png" aria-label="How M.I.A. And Diplo Made “Paper Planes”: slide"><img src="thumb/paper-planes-1.jpg" alt="" loading="lazy"></button>
@@ -69,10 +86,22 @@
     big.prepend(m); big.classList.add('open'); document.body.style.overflow = 'hidden';
   }
   function close() { big.querySelectorAll('img,video').forEach(e => e.remove()); big.classList.remove('open'); document.body.style.overflow = ''; }
-  document.querySelectorAll('.card').forEach(c => { const t = [...c.querySelectorAll('.tile')]; t.forEach((b, i) => { b.onclick = () => { set = t; show(i); }; }); });
+  const cards = [...document.querySelectorAll('.card')], body = document.body; let listY = 0;
+  cards.forEach(c => { c.id = 'c-' + c.querySelector('h2').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
+  function route() {   // the address says which carousel is open, so the browser's back button returns to the list
+    close(); const c = cards.find(k => '#' + k.id.slice(2) === location.hash), was = body.classList.contains('open');
+    cards.forEach(k => k.classList.toggle('on', k === c)); body.classList.toggle('open', !!c);
+    if (c) scrollTo(0, 0); else if (was) scrollTo(0, listY);
+  }
+  cards.forEach(c => { const t = [...c.querySelectorAll('.tile')]; c.addEventListener('click', e => {
+    if (!body.classList.contains('open')) { listY = scrollY; location.hash = c.id.slice(2); return; }
+    const b = e.target.closest('.tile'); if (b) { set = t; show(t.indexOf(b)); } }); });
+  document.getElementById('back').onclick = () => { history.pushState(null, '', location.pathname + location.search); route(); };
+  addEventListener('hashchange', route); addEventListener('popstate', route);
   document.getElementById('prev').onclick = () => show(at - 1); document.getElementById('next').onclick = () => show(at + 1); document.getElementById('close').onclick = close;
   big.onclick = e => { if (e.target === big) close(); };
-  addEventListener('keydown', e => { if (!big.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  addEventListener('keydown', e => { if (!big.classList.contains('open')) { if (e.key === 'Escape' && body.classList.contains('open')) document.getElementById('back').click(); return; } if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  route();
   let x0 = null; big.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
   big.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
 </script>
